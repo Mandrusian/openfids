@@ -1,8 +1,8 @@
 # OpenFIDS
 
-A flight information board that runs on your own computer. No accounts, no logins, nothing to sign up for.
+A flight information board that runs on your own computer. You don't need an account or a login for any of it.
 It starts a small server on `127.0.0.1` (only your computer can reach it) and opens the board in your browser.
-Out of the box it shows Cairns Airport, and it can be pointed at other airports (see Advanced).
+Out of the box it shows Cairns Airport, but you can point it at other airports (see Advanced).
 
 - [Simple: install, use, uninstall](#simple)
 - [Advanced: manual setup, feeds, customising](#advanced)
@@ -80,16 +80,16 @@ Nothing is installed system-wide, so that's everything. (Python, if the installe
 
 ## Using the board
 
-- **Flight board.** Select Cairns (T1/T2) or Mackay (MTB), then browse arrivals, departures, or both. See ARR/DEP totals, codeshares, freight/charter labels, aircraft type/registration, scheduled/estimated/actual/block times, bay, gate, baggage carousel and public status, grouped by date. Search flight, codeshare, airline, place, registration, or aircraft name. Several words work, for example `qantas 738`.
+- **Flight board.** Pick Cairns (T1/T2) or Mackay (MTB), then browse arrivals, departures or both. It shows ARR/DEP totals, codeshares, freight/charter labels, aircraft type/registration, scheduled/estimated/actual/block times, bay, gate, baggage carousel and public status, grouped by date. You can search by flight, codeshare, airline, place, registration or aircraft name, and several words work, for example `qantas 738`.
   The chips switch between Both, Arrivals, Departures, Military and Rare.
-- **Board layout.** Comfortable is the default readable OpenFIDS layout, while Detailed reveals all 15 operational columns. Hover or keyboard-focus column headings for definitions. All flight times include the colon (e.g. `16:10` or `4:10 pm`).
+- **Board layout.** Comfortable is the default layout and the easier one to read. Detailed shows all 15 operational columns. Hover over or keyboard-focus a column heading to see what it means. All flight times include the colon (e.g. `16:10` or `4:10 pm`).
 - **More filters.** Filter by airline, aircraft, status and time window. A badge shows how many are active.
 - **Early and delayed flights** get a coloured bubble on the right, such as "Delayed by 15 min".
 - **Watchlist.** Click ★ next to a flight to follow it. You'll get a message (and an optional chime) when its status changes.
 - **Statistics.** Counts and the busiest airlines, aircraft and destinations.
 - **Add a movement.** Put your own flight on the board. It's stored on your computer only.
-- **Export CSV** saves the current filtered board, including the new operational columns, to a spreadsheet file.
-- **Settings.** Themes, accent colour, custom colours, upgraded Liquid Glass with adjustable depth (Subtle/Balanced/Deep), compact rows, motion, text size, a dedicated **12H / 24H** switch (flight board and clock), refresh rate and feed information.
+- **Export CSV** saves the board as currently filtered, operational columns included, to a spreadsheet file.
+- **Settings.** Themes, accent colour, custom colours, Liquid Glass with adjustable depth (Subtle/Balanced/Deep), compact rows, motion, text size, a 12H / 24H switch (for the flight board and the clock), refresh rate and feed information.
 - **Keyboard shortcuts.** `/` search, `b` board, `w` watchlist, `s` statistics, `n` add, `,` settings, `[` collapse menu, `Esc` close a panel.
 
 ## If something looks wrong
@@ -105,12 +105,12 @@ Nothing is installed system-wide, so that's everything. (Python, if the installe
 
 ## A note on AI
 
-OpenFIDS was written with the help of an AI assistant (Claude, made by Anthropic), working from my instructions. This is a heads-up, and it doesn't change how you use the app.
+OpenFIDS was written with the help of an AI assistant (Claude, made by Anthropic), working from my instructions. It doesn't change how you use the app, but I'd rather you knew.
 
-- **There's no AI inside OpenFIDS.** The app doesn't call any AI service and doesn't send your searches, watchlist or settings anywhere.
-- **What it does connect to:** the flight feed you've set up (Cairns Airport by default), Google Fonts for the typeface, and GitHub and PyPI when you install or update.
-- **AI-written code can have mistakes.** Some parts, including the installers and shortcut scripts, haven't been tested on every operating system. If something breaks, please open an issue and include what you saw.
-- **Read before you run.** As with any `curl | bash` command, you can read `install.sh` first. The link is in the Advanced section.
+- There's no AI inside OpenFIDS. The app doesn't call any AI service and doesn't send your searches, watchlist or settings anywhere.
+- It does connect to the flight feed you've set up (Cairns Airport by default), Google Fonts for the typeface, and GitHub and PyPI when you install or update.
+- AI-written code can have mistakes. Some parts, including the installers and shortcut scripts, haven't been tested on every operating system. If something breaks, please open an issue and say what you saw.
+- As with any `curl | bash` command, you can read `install.sh` before running it. The link is in the Advanced section.
 
 ---
 
@@ -168,9 +168,9 @@ so edits apply within a few seconds. Reload the page after changing `title`.
 
 ## Live feed (default: Cairns Airport)
 
-By default OpenFIDS reads `https://flights.nqa.au/v1/flights`, the JSON endpoint used by the Cairns Airport flight board. **No login or API key is needed.**
+By default OpenFIDS reads `https://flights.nqa.au/v1/flights`, the JSON endpoint behind the Cairns Airport flight board. It doesn't need a login or an API key.
 
-The built-in NQA adapter maps arrivals/departures, flight number, origin/destination, scheduled and estimated times, public status, gate, stand, baggage carousel and aircraft registration to the existing OpenFIDS fields. The API contains Cairns (CNS) and Mackay (MKY); OpenFIDS loads both and initially displays **Cairns**. The new airport and terminal selectors switch views without a second request. The source's `public` flag does not necessarily mean a record is absent from its public-facing board: for example, the airport displays freight movements flagged `N`. Accordingly, the built-in feed includes those records by default.
+The built-in NQA adapter maps arrivals/departures, flight number, origin/destination, scheduled and estimated times, public status, gate, stand, baggage carousel and aircraft registration to OpenFIDS fields. The API has both Cairns (CNS) and Mackay (MKY). OpenFIDS loads both and shows Cairns first, and the airport and terminal selectors switch views without a second request. The source's `public` flag doesn't always mean a record is missing from the airport's public board. The airport shows freight movements flagged `N`, for example, so the built-in feed includes those records by default.
 
 To change the airport or include non-public records, use `config.json` in your OpenFIDS data directory:
 
@@ -178,11 +178,12 @@ To change the airport or include non-public records, use `config.json` in your O
 { "airport": "CNS", "include_non_public": true }
 ```
 
-Set `"airport": "MKY"` to make Mackay the initial selection (the UI offers CNS and MKY). The terminal controls automatically switch between Cairns **T1/T2** and Mackay **MTB**, and each airport remembers its own selection. Mackay's official board link is `https://flights.cairnsairport.com.au/#mky/both/MTB`. Set `"include_non_public": false` to hide records flagged `N`; this also hides some freight movements shown by the airport itself. These settings affect the built-in NQA source, not custom feeds or `adapter.py`.
+Set `"airport": "MKY"` to make Mackay the initial selection (the UI offers CNS and MKY). The terminal controls switch between Cairns T1/T2 and Mackay MTB on their own, and each airport remembers its own selection. Mackay's official board link is `https://flights.cairnsairport.com.au/#mky/both/MTB`. Set `"include_non_public": false` to hide records flagged `N`, which also hides some freight movements the airport itself shows. These settings only apply to the built-in NQA source, not to custom feeds or `adapter.py`.
 
-Settings → Feed and the board header show source timestamps, stale state and the URL. OpenFIDS keeps the last fetched flights if the upstream request fails, and retries automatically. Note that the airport feed may lag the actual movement time.
+Settings → Feed and the board header show source timestamps, stale state and the URL. If the upstream request fails, OpenFIDS keeps the last flights it fetched and retries automatically. The airport feed can lag behind the actual movement time.
 
-Old `upstream_email` and `upstream_password` keys are **no longer used**. If you had configured them, you can remove them from your local `config.json`. The former login form and endpoints have been retired.
+The old `upstream_email` and `upstream_password` keys aren't used anymore. If you set them, you can remove them from your local `config.json`. The old login form and endpoints are gone too.
+
 ## Adding aircraft and airlines
 
 The built-in lists are keyed by IATA and ICAO codes, case-insensitive (so `737`, `738`, `B738`, `QF` and `QFA` all work).
@@ -285,7 +286,7 @@ permissions, so only use code you wrote or trust. If `adapter.py` exists it take
 - The airport's own website board (the Network tab method above). Check the site's terms before scraping.
 - Paid or free-tier flight APIs (aviationstack, FlightAware AeroAPI, AirLabs and similar). They usually need an API key, and
   their field names differ, so check their docs and map them in `fields`.
-- ADS-B aggregators such as OpenSky show aircraft currently in the air near a location. That is spotting data, not a schedule.
+- ADS-B aggregators such as OpenSky show aircraft currently in the air near a location. That's spotting data, not a schedule.
 
 ### Testing a feed
 
@@ -306,18 +307,18 @@ curl -s http://127.0.0.1:8000/api/status
 
 ## Website and embedded live demo
 
-The OpenFIDS GitHub Pages website is generated from the static files in `docs/`:
+The GitHub Pages site is generated from the static files in `docs/`:
 
 - Website: https://mandrusian.github.io/openfids/
 - Interactive preview: https://mandrusian.github.io/openfids/demo/
 
-The embedded preview uses the **actual OpenFIDS interface** and the public `https://flights.nqa.au/v1/flights` JSON endpoint. It translates the NQA response to the same flight fields the desktop app uses; no account or proxy is needed. It relies on browser CORS access and on NQA being reachable, and does not fabricate flight information when the feed is unavailable.
+The embedded preview is the real OpenFIDS interface, reading the public `https://flights.nqa.au/v1/flights` JSON endpoint. It translates the NQA response into the same flight fields the desktop app uses, and it doesn't need an account or a proxy. It depends on browser CORS access and on NQA being reachable, and if the feed is unavailable it doesn't make up flight data.
 
-The website demo is read-only; adding custom flights and stopping the local server are disabled. All desktop features remain in the installed app.
+The website demo is read-only, so adding custom flights and stopping the local server are turned off there. The installed app has all the desktop features.
 
-`scripts/build_pages.py` rebuilds the static demo UI from `app/index.html` and exports aircraft/airline lookups from `app/database.py`. The build also generates root `index.html` and `demo/index.html` entry points that reuse the assets in `docs/`, so both supported Pages folders work. Commit these generated entry points after changing the website. `.github/workflows/pages.yml` validates the website and checks that generated output is current; GitHub’s built-in Pages workflow handles publishing.
+`scripts/build_pages.py` rebuilds the static demo UI from `app/index.html` and exports aircraft/airline lookups from `app/database.py`. The build also generates root `index.html` and `demo/index.html` entry points that reuse the assets in `docs/`, so both supported Pages folders work. Commit the generated entry points after you change the website. `.github/workflows/pages.yml` validates the website and checks that the generated output is up to date. GitHub's built-in Pages workflow handles publishing.
 
-**Publishing setup:** GitHub repository Settings → Pages → Build and deployment → Source → **Deploy from a branch**, branch **main**, folder **/(root)** (or **/docs**). The project uses static branch publishing and does not need an additional Actions deployment or admin token.
+To publish, go to the repository's Settings → Pages → Build and deployment → Source and pick **Deploy from a branch**, branch **main**, folder **/(root)** (or **/docs**). It's plain static branch publishing, so there's no extra Actions deployment or admin token to set up.
 
 Example embed:
 
